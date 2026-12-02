@@ -1,0 +1,4 @@
+Generated with built-in image generation, December 1, 2026.
+Heater-off: edit original heater-v1.png; preserve canvas, framing, mounts, housing and glass highlights. Replace orange glowing coil with dull gray metal, red indicator with dark unlit red; remove emitted light. Transparent background.
+Light-off: edit original light-v1.png; preserve canvas, position, silhouette, feet, housing. LEDs dull pale gray, no illumination or halo. Transparent background.
+Sponge filter: air-driven aquarium sponge filter, dark porous foam cylinder, weighted round base, clear upright lift tube with short elbow outlet and airline. Friendly 2D cartoon, bold dark teal outlines, restrained cel shading, turquoise fittings. Isolated transparent background, no text or scenery.

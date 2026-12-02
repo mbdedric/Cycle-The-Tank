@@ -1,0 +1,35 @@
+Cycle the Tank — animal artwork and scale
+
+Created with the built-in image generation tool on December 1, 2026.
+The approved guppy established the bright cartoon style. Source generated PNGs remain unchanged; CSS positions them using their visible bounds.
+
+Shared generation direction: one isolated animal, exact side profile facing right, full fins/body visible, bold smooth dark navy outlines, bright species-appropriate colors, expressive glossy eye, restrained cel shading, genuine transparent background. No labels, scene, water, shadows or other animals.
+
+Species prompt subjects:
+Platy: orange-red platy, compact deep rounded body, short triangular dorsal and small rounded fan tail, no swordtail.
+Short-finned molly: black short-finned molly, charcoal with blue-gray highlights so details remain visible, robust elongated body and small rounded dorsal, no sailfin, no balloon body.
+Neon tetra: neon tetra, slim silver body, luminous turquoise horizontal stripe from eye to tail base, red stripe only on rear half below blue, small translucent fins.
+Zebra danio: zebra danio, slender torpedo shape, gold-silver body with parallel navy horizontal stripes extending to tail, short fins.
+Harlequin rasbora: harlequin rasbora, deep copper-peach body, large bold black triangular wedge on rear half, orange small fins.
+Panda cory: panda cory catfish, cream stocky armored body, black patch through eye, black dorsal fin and black patch at tail base, tiny barbels and downturned mouth.
+Kuhli loach: striped kuhli loach, very long slender eel-like gold peach body with dark brown vertical bands, tiny fins and barbels, almost straight horizontal body with only subtle curve; not curled or coiled.
+Betta: male betta splendens, rich royal blue and coral red, elongated body, beautiful broad flowing tail and anal fin, dorsal fin, paired ventral fins; distinguish from guppy.
+Dwarf gourami: male dwarf gourami Trichogaster lalius, deep oval body with alternating turquoise and orange-red vertical stripes, long anal fin, two delicate threadlike pelvic feelers.
+Freshwater angelfish: freshwater silver angelfish Pterophyllum scalare, tall triangular silhouette, silver body with black vertical bands including eye stripe, tall dorsal and anal fins, two long pelvic streamers, total silhouette taller than long.
+Bristlenose pleco: adult male bristlenose pleco, brown armored body with cream spots, broad flattened head with small snout bristles, ventral suckermouth visible in profile, broad pectoral fins and triangular dorsal, tapering tail.
+Otocinclus: otocinclus catfish, slim small gray-tan armored body, cream underside, distinct dark lateral stripe from snout through eye to tail base, downturned sucker mouth, small clear fins.
+Neocaridina shrimp: red cherry shrimp Neocaridina davidi, recognizable segmented arched scarlet body, small tail fan to left, rostrum and head to right, delicate walking legs and antennae, two small black eyes; shrimp anatomy, no fish fins.
+Chili rasbora: chili rasbora Boraras brigittae, very slender tiny scarlet fish, bold dark horizontal stripe along flank, small red translucent fins and forked tail.
+
+Harlequin correction: black triangular flank wedge has its broad base at mid-body and tapers left toward the tail. Preserve other features and transparency.
+
+Representative adult display lengths (inches): guppy 2; platy 2.5; short-finned molly 4; neon tetra 1.5; zebra danio 2; harlequin 2; panda cory 2.25; kuhli 4; betta 2.8; dwarf gourami 3; angelfish 6; bristlenose 5; otocinclus 1.75; shrimp body 1.25 plus antennae; chili rasbora 0.75.
+Angelfish displayed height including fins: 8 inches. Other heights follow the illustrated silhouettes. Measurements are representative approximations, not exact anatomy, maximum sizes, or growth simulations. Fin varieties and individuals vary. Neon and panda profiles cite body length; display totals allow modest tail length. Shrimp antennae do not count toward body length.
+
+Tank nominal front dimensions in inches: 5 = 16 x 10; 10 = 20 x 12; 15 = 24 x 12; 20 long = 30 x 12; 55 = 48 x 21. These are approximate standard presets, not measurements of a particular brand's interior glass dimensions.
+Tank reference: https://www.petco.com/pet-education/fish/habitat-guides/aquarium-sizes-weights-and-dimensions
+Species care references are preserved in fish-data.js and shown in the game's care cards.
+Angelfish size reference: https://www.aquariumcoop.com/blogs/aquarium/angelfish-care-guide
+Small species references: https://www.aquariumcoop.com/blogs/aquarium/chili-rasbora and https://www.aquariumcoop.com/blogs/aquarium/cherry-shrimp-care
+
+Rendering: sprite length / nominal tank length determines width; consistent physical scale across species. Tank proportions match the nominal front face. Tiny species are intentionally tiny. Names are revealed on hover or keyboard focus, and the roster remains available for removal. Scaling does not change stocking/care rules.

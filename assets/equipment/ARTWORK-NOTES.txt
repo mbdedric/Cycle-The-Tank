@@ -1,0 +1,6 @@
+Equipment sprites generated December 1, 2026 using built-in image generation.
+Shared prompt: Production game sprite for Cycle the Tank. Friendly clean 2D cartoon matching a lush turquoise aquarium game with cream menus and warm wood. Bold smooth dark teal outlines, restrained cel shading, bright highlights, simple readable silhouette. Isolated centered object on genuinely transparent background. No text, labels, logos, scenery or cast shadow. Fill canvas closely with modest transparent margin.
+Filter: Compact internal aquarium filter, upright charcoal teal rectangular canister, front intake grille slats, short curved outlet nozzle at top, two small suction cups behind. Entire object, no water.
+Heater: Slender upright aquarium heater, glass tube with visible orange heating coil lower half, dark teal protective cap and base, small red indicator, two suction mounts, short cord curving from top. Entire object, no water.
+Light: Wide slim aquarium LED light bar seen straight from front with slightly visible underside, dark teal housing, row of pale cyan white luminous LEDs, two short mounting feet, very wide horizontal silhouette. Entire object.
+Generic illustrative equipment artwork; filter settings retain their existing game behavior.

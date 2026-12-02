@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+        <html lang="en">
+
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <title>Cycle the Tank</title>
+                <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenery.css">
+            <link rel="stylesheet" href="layout.css"></head>
+
+
+            <body>
+
+                <div id="title-screen">
+<div class="title-card">
+                    <h1>Cycle the Tank</h1>
+                    <p>Your aquarium starts with you.</p>
+
+                    <button id="start-game-button" type="button">
+                        Start Game
+                    </button>
+</div>
+                </div>
+
+                <div id="tank-setup-screen" hidden>
+                    <h1 id="tank-setup-title" tabindex="-1">Choose your tank</h1>
+                    <p>Start with a size. Next, you’ll choose what goes inside.</p>
+
+                    <div class="tank-options">
+                        <button class="tank-option" type="button" data-tank="5">5 gallons</button>
+                        <button class="tank-option" type="button" data-tank="10">10 gallons</button>
+                        <button class="tank-option" type="button" data-tank="15">15 gallons</button>
+                        <button class="tank-option" type="button" data-tank="20-long">20 gallons — Long</button>
+                        <button class="tank-option" type="button" data-tank="55">55 gallons</button>
+                    </div>
+
+                    <p>All sizes shown in US gallons.</p>
+                </div>
+
+                <div id="game-screen" hidden>
+
+                    <header>
+                        <h1>Cycle the Tank</h1>
+                        <p>Build an aquarium. Create a community. Help it thrive.</p>
+                    </header>
+
+                    <main>
+                        <section aria-labelledby="aquarium-title">
+                            <h2 id="aquarium-title">My Aquarium</h2>
+                            <div class="setup-navigation"><button id="browse-fish" type="button">Browse Fish &amp; Shrimp</button></div>
+
+                            <div class="aquarium" data-filled="false">
+                                <div id="tank-water" aria-hidden="true"></div>
+                                <div class="aquarium-sand" hidden></div>
+                                <div id="equipment-layer" aria-hidden="true">
+                                    <div id="filter-shape" hidden><span>Filter</span></div>
+                                    <div id="heater-shape" hidden><span>Heater</span></div>
+                                    <div id="light-shape" hidden></div>
+                                </div>
+                                <div id="decor-layer"></div>
+                                <div id="plant-layer"></div>
+                                <div id="light-tint" aria-hidden="true" hidden></div>
+                                <div id="light-shade" aria-hidden="true" hidden></div>
+                                <div id="fish-layer"></div>
+                            </div>
+
+                            <div id="substrate-step">
+                                <h3 id="substrate-title" tabindex="-1">Choose your substrate</h3>
+                                <p>Choose what covers the bottom of your tank. A selection is required.</p>
+                                <fieldset id="substrate-options">
+                                    <legend>Substrate (required)</legend>
+                                    <label><input type="radio" name="substrate" value="sand" required> Sand</label>
+                                    <label><input type="radio" name="substrate" value="rocks" required> Rocks</label>
+                                    <label><input type="radio" name="substrate" value="gravel" required> Gravel</label>
+                                </fieldset>
+                                <p id="substrate-status" aria-live="polite">Choose a substrate to continue.</p>
+                                <button id="continue-to-plants" type="button" disabled>Continue to Plants</button>
+                            </div>
+                            <div id="plants-step" hidden>
+                                <h3 id="plants-title" tabindex="-1">Choose your plants</h3>
+                                <p>Add live plants to the front, middle, and back of your tank.</p>
+                                <p id="plant-drag-help">Drag plants left or right to arrange them—even halfway beyond the tank edges. You can also select a plant with Tab and use the arrow keys.</p>
+                                <div id="plant-catalog"></div>
+                                <h4>Your plants</h4>
+                                <p id="plant-status" aria-live="polite">No plants added yet.</p>
+                                <ul id="planted-list"></ul>
+                                <div class="setup-navigation">
+                                    <button type="button" data-setup-step="substrate">Back to Substrate</button>
+                                    <button type="button" data-setup-step="decor">Continue to Decorations</button>
+                                </div>
+                            </div>
+
+                            <div id="decor-step" hidden>
+                                <h3 id="decor-title" tabindex="-1">Add decorations</h3>
+                                <p>Choose rocks, driftwood, or a mix. Decorations are optional.</p>
+                                <p id="decor-drag-help">Drag decorations left or right, even halfway beyond the edges. Tab and arrow keys work too.</p>
+                                <div class="setup-navigation">
+                                    <button type="button" data-add-decor="rock">Add Rock</button>
+                                    <button type="button" data-add-decor="driftwood">Add Driftwood</button>
+                                </div>
+                                <p id="decor-status" aria-live="polite">No decorations added yet.</p>
+                                <ul id="decor-list"></ul>
+                                <div class="setup-navigation">
+                                    <button type="button" data-setup-step="plants">Back to Plants</button>
+                                    <button type="button" data-setup-step="equipment">Continue to Equipment</button>
+                                </div>
+                            </div>
+
+                            <div id="equipment-step" hidden>
+                                <h3 id="equipment-title" tabindex="-1">Set up your equipment</h3>
+                                <div class="equipment-options">
+                                    <fieldset>
+                                        <legend>Filter</legend>
+                                        <label><input id="filter-installed" type="checkbox"> Install filter</label>
+                                        <label for="filter-type">Filter type</label>
+                                        <select id="filter-type" disabled>
+                                            <option value="sponge">Sponge filter</option>
+                                            <option value="hang-on-back">Hang-on-back filter</option>
+                                        </select>
+                                        <label><input id="filter-on" type="checkbox" disabled> Filter on</label>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Heater</legend>
+                                        <label><input id="heater-installed" type="checkbox"> Install heater</label>
+                                        <label><input id="heater-on" type="checkbox" disabled> Heater on</label>
+                                        <label for="heater-target">Target temperature: <output id="heater-target-value" for="heater-target">78°F</output></label>
+                                        <input id="heater-target" type="range" min="68" max="86" step="1" value="78" disabled>
+                                        <p>The heater target and water temperature are different. Water warms gradually as game days pass.</p>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Light</legend>
+                                        <label><input id="light-installed" type="checkbox"> Install light</label>
+                                        <label><input id="light-on" type="checkbox" disabled> Light on</label>
+                                        <label for="light-hours">Light duration: <output id="light-hours-value" for="light-hours">8 hours/day</output></label>
+                                        <input id="light-hours" type="range" min="0" max="24" step="1" value="8">
+                                        <p>Start with 6–8 hours for a newly planted tank. The schedule applies when the light is installed, on, and above zero brightness.</p>
+                                        <label for="light-color">Light color</label>
+                                        <select id="light-color" disabled>
+                                            <option value="white">White</option>
+                                            <option value="warm">Warm yellow</option>
+                                            <option value="blue">Blue</option>
+                                            <option value="pink">Pink</option>
+                                            <option value="purple">Purple</option>
+                                        </select>
+                                        <label for="light-brightness">Brightness: <output id="light-brightness-value" for="light-brightness">75%</output></label>
+                                        <input id="light-brightness" type="range" min="0" max="100" step="1" value="75" disabled>
+                                    </fieldset>
+                                </div>
+                                <p id="equipment-status" aria-live="polite"></p>
+                                <p>Once your equipment is set up, prepare the water before adding fish.</p>
+                                <div class="setup-navigation">
+                                    <button type="button" data-setup-step="decor">Back to Decorations</button>
+                                    <button type="button" data-setup-step="cycle">Review Setup &amp; Add Water</button>
+                                </div>
+                            </div>
+
+                            <div id="cycle-step" hidden>
+                                <h3 id="cycle-title" tabindex="-1">Prepare your water</h3>
+                                <p>Fish produce waste. Before they move in, grow helpful bacteria that can break it down.</p>
+                                <p>We use a small ammonia dose as <strong>practice fish waste</strong>. Your goal is to show that the tank can process it quickly enough for fish.</p>
+                                <ol id="cycle-steps" aria-label="Cycling steps">
+                                    <li data-cycle-step="1">Prepare the water</li>
+                                    <li data-cycle-step="2">Grow helpful bacteria</li>
+                                    <li data-cycle-step="3">Pass the one-day check</li>
+                                    <li data-cycle-step="4">Ready for fish</li>
+                                </ol>
+                                <p id="cycle-progress-state"></p>
+                                <p>Each game day fast-forwards time. Real cycling usually takes weeks.</p>
+                                <p><strong id="cycle-day">Game day 0</strong> · <span id="water-state">Tank empty</span></p>
+                                <div class="cycle-guidance">
+                                    <h4 id="cycle-stage">Fill your tank</h4>
+                                    <p id="cycle-advice"></p>
+                                    <div id="one-day-check" hidden>
+                                        <p><strong>The final check:</strong></p>
+                                        <ol>
+                                            <li>Add a fresh dose of practice waste (ammonia).</li>
+                                            <li>Wait <strong>one game day</strong>.</li>
+                                            <li>Test: <strong>both ammonia AND nitrite must read zero</strong>.</li>
+                                        </ol>
+                                        <p>If either is still present, your bacteria need more time. That is normal—keep following the next action.</p>
+                                        <p id="check-timing"></p>
+                                    </div>
+                                    <button id="cycle-next-action" type="button">Fill my tank</button>
+                                </div>
+                                <details id="cycle-extra-actions">
+                                    <summary>Other tank actions</summary>
+                                    <div class="setup-navigation cycle-actions">
+                                    <button id="fill-tank" type="button">Fill Tank</button>
+                                    <button id="condition-water" type="button" disabled>Add Water Conditioner</button>
+                                    <button id="dose-ammonia" type="button" disabled>Add Cycling Ammonia</button>
+                                    <button id="test-water" type="button" disabled>Test Water</button>
+                                    <button id="next-day" type="button" disabled>Next Day</button>
+                                    <button id="change-water" type="button" disabled>Change 50% of Water</button>
+                                </div>
+                                </details>
+                                <p id="cycle-feedback" role="status"></p>
+                                <div id="water-results" hidden>
+                                    <h4>What your latest test means</h4>
+                                    <p id="test-meaning"></p>
+                                    <p id="test-age"></p>
+                                    <div class="water-cards">
+                                        <div><strong>Ammonia</strong><p id="ammonia-verdict"></p></div>
+                                        <div><strong>Nitrite</strong><p id="nitrite-verdict"></p></div>
+                                        <div><strong>Nitrate</strong><p id="nitrate-verdict"></p></div>
+                                    </div>
+                                    <details>
+                                        <summary>See the numbers</summary>
+                                        <dl id="water-numbers"></dl>
+                                        <p>These are simplified game readings in ppm. Passing this stage checks the cycle, not whether every fish fits your tank.</p>
+                                    </details>
+                                </div>
+                                <details>
+                                    <summary>How cycling works</summary>
+                                    <p>Helpful bacteria turn ammonia into nitrite, then nitrate. Ammonia and nitrite need to read zero before fish are added. Water changes reduce nitrate.</p>
+                                    <p>New water can test at zero because there is no waste in it yet. That does not prove the tank can handle fish waste.</p>
+                                    <p>The first ammonia dose helps bacteria grow. At first, processing it can take several game days. Once ammonia and nitrite both reach zero, add a fresh dose for the final check. Test again after exactly one game day. Both must be zero to pass. Ammonia is converted into other substances—it does not simply disappear.</p>
+                                    <p>Nitrate is what remains after this process. If it is above the game's 20 ppm goal, change some water and test again before adding fish.</p>
+                                    <p>A water change uses treated replacement water. It lowers readings but does not prove the bacteria can process waste.</p>
+                                    <p>The timeline is shortened for play. Temperature does not yet affect this chemistry model; pH and plant uptake are not modeled. Real tanks need actual water tests, not this game's schedule.</p>
+                                    <p>Learn more: <a href="https://store.drtimsaquatics.com/pages/articles" target="_blank" rel="noopener noreferrer">Dr. Tim's fishless cycling guide</a> and <a href="https://www.aqueon.com/articles/freshwater-aquarium-water-quality" target="_blank" rel="noopener noreferrer">Aqueon's nitrogen cycle guide</a>.</p>
+                                </details>
+                                <details>
+                                    <summary>Tank journal</summary>
+                                    <ul id="cycle-log"></ul>
+                                </details>
+                                <div class="setup-navigation">
+                                    <button type="button" data-setup-step="equipment">Back to Equipment</button>
+                                </div>
+                            </div>
+
+
+                            <div id="care-step" hidden>
+                                <h3 id="care-title" tabindex="-1">Daily care</h3>
+                                <p>Choose food, check who has eaten, and clean up leftovers before moving to the next day.</p>
+                                <p id="care-day"></p>
+                                <div class="water-cards">
+                                    <div><strong>Water temperature</strong><p id="temperature-summary"></p></div>
+                                    <div><strong>Light schedule</strong><p id="light-summary"></p></div>
+                                </div>
+                                <ul id="temperature-species"></ul>
+                                <details><summary>Temperature and lighting details</summary>
+                                    <p id="environment-details"></p>
+                                    <p>The game assumes a 72°F room and moves the water partway toward the room or heater target each game day. A heater cannot cool water below room temperature. This is a teaching model, not a real heating-time prediction. Replacement water is assumed temperature-matched.</p>
+                                    <p>Light duration applies once per Next Day, not in real time. The tank preview shows the selected light color and brightness. Longer lighting can encourage algae; too little can limit plant growth. Plant growth, algae quantity, and temperature effects on chemistry are not simulated yet.</p>
+                                    <p><a href="https://www.aquariumcoop.com/blogs/aquarium/how-to-balance-aquarium-lighting" target="_blank" rel="noopener noreferrer">Aquarium Co-Op lighting guide</a></p>
+                                </details>
+                                <div class="water-cards">
+                                    <div><strong>Appetite</strong><p id="care-hunger"></p></div>
+                                    <div><strong>Leftover food</strong><p id="care-leftovers"></p></div>
+                                    <div><strong>Water check</strong><p id="care-water"></p></div>
+                                </div>
+                                <ul id="care-animal-needs"></ul>
+                                <label for="care-food">Food type</label>
+                                <select id="care-food">
+                                    <option value="community">Tiny community food</option>
+                                    <option value="betta">Betta food</option>
+                                    <option value="sinking">Sinking bottom-feeder food</option>
+                                    <option value="grazer">Grazer / shrimp food</option>
+                                </select>
+                                <p id="care-food-help"></p>
+                                <label for="care-portion">Portion</label>
+                                <select id="care-portion"><option value="1">One serving per matching animal</option><option value="2">Double serving — extra can become leftovers</option></select>
+                                <div class="setup-navigation">
+                                    <button id="care-feed" type="button">Feed selected food</button>
+                                    <button id="care-clean" type="button">Remove leftover food</button>
+                                    <button id="care-next" type="button">Next game day</button>
+                                    <button id="care-test" type="button">Test water</button>
+                                    <button id="care-change" type="button">Replace 50% with treated water</button>
+                                    <button id="care-browse" type="button">Browse fish &amp; shrimp</button>
+                                    <button type="button" data-setup-step="equipment">Adjust equipment</button>
+                                </div>
+                                <p id="care-feedback" role="status"></p>
+                                <details><summary>How this game models daily care</summary>
+                                    <p>Servings and appetite are game units, not real feeding amounts or schedules. Each animal accepts one food category here; real diets need variety. Grazer food does not prove that otocinclus or shrimp have enough established grazing food.</p>
+                                    <p>Animals produce waste even on days without feeding. Leftover food breaks down into more waste on the next day. A running filter processes ammonia into nitrite, then nitrate; treated water changes dilute these substances. Removing leftovers cannot remove waste that has already dissolved.</p>
+                                    <p>Test water after each game day or water change. Clear-looking water is not a water test. This prototype does not simulate illness, deaths, reproduction, oxygen, or a safe total stocking limit.</p>
+                                    <p>Care background: <a href="https://www.aqueon.com/articles/how-to-properly-feed-your-fish" target="_blank" rel="noopener noreferrer">Aqueon feeding guide</a>.</p>
+                                </details>
+                            </div>
+                            <button id="add-fish-button" type="button" hidden>
+                                + Add Fish / Shrimp
+                            </button>
+                            <p class="animal-scale-note">Animals are shown at approximate adult size relative to your tank. Individual sizes and fins vary; growth is not simulated. Hover or focus an animal to see its name, or use Your animals below.</p>
+                            <div id="fish-roster" hidden>
+                                <h3>Your animals</h3>
+                                <p id="fish-roster-status" role="status"></p>
+                                <ul id="fish-roster-list"></ul>
+                                <details>
+                                    <summary>Review this community</summary>
+                                    <ul id="community-warnings"></ul>
+                                    <p>These checks do not calculate a safe total stocking limit. Adult space, filtration, feeding, water chemistry, and individual behavior still matter.</p>
+                                </details>
+                            </div>
+                        </section>
+                    </main>
+                </div>
+
+                        <dialog id="tank-confirmation" class="setup-confirmation" aria-labelledby="tank-confirm-title" aria-describedby="tank-confirm-description">
+                            <h2 id="tank-confirm-title">Confirm your tank</h2>
+                            <p id="tank-confirm-description"></p>
+                            <p>Next, choose your substrate, plants, decorations, and equipment.</p>
+                            <div class="setup-navigation">
+                                <button id="confirm-tank-size" type="button" autofocus>Confirm Tank</button>
+                                <button id="change-tank-size" type="button">Change Size</button>
+                            </div>
+                        </dialog>
+
+                        <dialog id="setup-confirmation" class="setup-confirmation" aria-labelledby="setup-confirm-title" aria-describedby="setup-confirm-description">
+                            <h2 id="setup-confirm-title">Finished setting up your tank?</h2>
+                            <p id="setup-confirm-description">Review your choices below. Confirming fills the tank with water. Then we will treat the water and start cycling before adding fish.</p>
+                            <dl id="setup-review"></dl>
+                            <p>You can still rearrange plants and decorations afterward.</p>
+                            <div class="setup-navigation">
+                                <button id="confirm-setup-water" type="button" autofocus>Confirm Setup &amp; Add Water</button>
+                                <button id="keep-decorating" type="button">Keep Decorating</button>
+                            </div>
+                        </dialog>
+
+                        <dialog id="fish-picker" aria-labelledby="fish-picker-title">
+                            <div class="fish-picker-heading">
+                                <h2 id="fish-picker-title">Choose fish & shrimp</h2>
+                                <button id="close-fish-picker" type="button">Close</button>
+                            </div>
+                            <p>Browse all 15 species. Select an animal to see its needs and how it fits your current setup.</p>
+                            <p id="fish-cycle-note"></p>
+                            <div class="fish-picker-layout">
+                                <div id="fish-list" role="group" aria-label="Fish and shrimp species"></div>
+                                <div>
+                                    <p id="fish-selection" aria-live="polite">Choose a species to see its care card.</p>
+                                    <article id="fish-care-card" aria-labelledby="fish-care-title" hidden>
+                                        <h3 id="fish-care-title" tabindex="-1">Species care at a glance</h3>
+                                        <p id="fish-role"></p>
+                                        <dl id="fish-facts"></dl>
+                                        <details id="fish-more-details">
+                                            <summary>More detail &amp; care sources</summary>
+                                            <p id="fish-care-notes"></p>
+                                            <p>Suggested tank setups are conservative game starting points, not universal care minimums or a stocking-capacity calculation.</p>
+                                            <ul id="fish-sources"></ul>
+                                        </details>
+                                        <label for="fish-quantity">How many would you like to add?</label>
+                                        <input id="fish-quantity" type="number" min="1" max="20" step="1" value="1">
+                                        <button id="fish-group-quantity" type="button" hidden>Use suggested group size</button>
+                                        <p id="fish-quantity-error" role="status"></p>
+                                        <h4>Before you add them</h4>
+                                        <p id="fish-check-status" aria-live="polite"></p>
+                                        <ul id="fish-warnings"></ul>
+                                        <p class="fish-check-limits">Warnings explain choices; they do not block them in this prototype. Water temperature, pH, hardness, and total stocking capacity are not fully simulated.</p>
+                                        <button id="confirm-fish-button" type="button" disabled>Add to aquarium</button>
+                                    </article>
+                                </div>
+                            </div>
+                        </dialog>
+
+                        <script src="fish-data.js"></script>
+                        <script src="fish-art.js"></script>
+                        <script src="app.js"></script>
+                        <script src="environment.js"></script>
+                        <script src="cycle.js"></script>
+                        <script src="fish.js"></script>
+                        <script src="care.js"></script>
+                        <script src="motion.js"></script>
+                        <!-- Temporary development shortcut: remove this script for release. -->
+                        <script src="developer.js"></script>
+                        <script src="save.js"></script>
+<script src="layout.js"></script>
+
+            </body>
+        </html>

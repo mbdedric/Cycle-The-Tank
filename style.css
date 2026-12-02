@@ -1,0 +1,588 @@
+/* Include padding and borders in each element's width. */
+* {
+  box-sizing: border-box;
+}
+
+/* Set the overall page appearance. */
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  background-color: #80d8cf;
+  color: #432c20;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+/* Center the game's introduction. */
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+/* Keep the game area from stretching too wide. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Give the aquarium section a warm, rounded panel. */
+section {
+  background-color: #fff4d6;
+  border: 3px solid #237b80;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+/* The front-facing tank and its water. */
+.aquarium {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 50vh;
+  overflow: hidden;
+  border: 8px solid #176579;
+  border-radius: 18px;
+  background: linear-gradient(
+    to bottom,
+    #70eeeb,
+    #24bdcd
+  );
+}
+
+/* Sand sits along the inside bottom of the tank. */
+.aquarium-sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background-color: #ffdfa0;
+  border-top: 4px solid #fff0c4;
+}
+
+/* The button beneath the aquarium. */
+#add-fish-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #ffe08a;
+  color: #432c20;
+  border: 3px solid #237b80;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Highlight the button when the mouse is over it. */
+#add-fish-button:hover {
+  background-color: #ffd15c;
+}
+
+/* Show keyboard users which button is selected. */
+#add-fish-button:focus-visible {
+  outline: 3px solid #176579;
+  outline-offset: 4px;
+}
+
+/* The fish selection window. */
+#fish-picker {
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: #fff4d6;
+  color: #432c20;
+  border: 3px solid #237b80;
+  border-radius: 20px;
+  font: inherit;
+}
+
+/* Dim the game while the selection window is open. */
+#fish-picker::backdrop {
+  background-color: rgb(0 50 60 / 45%);
+}
+
+/* Arrange fish choices in rows that fit the window. */
+#fish-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fish-choice {
+  padding: 14px;
+  border: 2px solid #237b80;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #432c20;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fish-choice[aria-pressed="true"] {
+  background-color: #ffe08a;
+  border-color: #432c20;
+  font-weight: bold;
+}
+
+.fish-choice:focus-visible {
+  outline: 3px solid #176579;
+  outline-offset: 3px;
+}
+
+/* Keep the fish area above the sand. */
+#fish-layer {
+  position: absolute;
+  inset: 0 0 15% 0;
+}
+
+/* Position a fish and its label together. */
+.tank-fish {
+  position: absolute;
+  width: 20%;
+  max-width: 100px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.fish-body {
+  position: relative;
+  width: 65%;
+  height: 30px;
+  margin: 0 auto;
+  background-color: #ff9d38;
+  border: 2px solid #75421f;
+  border-radius: 50%;
+}
+
+/* A triangle attached to the body becomes the tail. */
+.fish-body::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 5px;
+  width: 20px;
+  height: 18px;
+  background-color: #ff9d38;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.fish-name {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #432c20;
+}
+
+#confirm-fish-button {
+  padding: 10px 16px;
+  margin-right: 10px;
+  border: 2px solid #237b80;
+  border-radius: 12px;
+  background-color: #ffe08a;
+  color: #432c20;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#confirm-fish-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* A small remove button beside each temporary fish. */
+.remove-fish {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #237b80;
+  border-radius: 50%;
+  background-color: #fff4d6;
+  color: #432c20;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove-fish:hover {
+  background-color: #ffd4b8;
+}
+
+.remove-fish:focus-visible {
+  outline: 3px solid #176579;
+  outline-offset: 3px;
+}
+/* Hidden screens must stay hidden, even when using grid layouts. */
+[hidden] {
+  display: none !important;
+}
+
+/* Center the title screen in the available page space. */
+#title-screen {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+#title-screen h1 {
+  font-size: clamp(40px, 7vw, 80px);
+  margin: 0;
+}
+
+#title-screen p {
+  font-size: 20px;
+  margin: 0;
+}
+
+#start-game-button {
+  padding: 16px 40px;
+  border: 3px solid #237b80;
+  border-radius: 18px;
+  background-color: #ffe08a;
+  color: #432c20;
+  font: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#start-game-button:hover {
+  background-color: #ffd15c;
+}
+
+#start-game-button:focus-visible {
+  outline: 3px solid #176579;
+  outline-offset: 4px;
+}
+
+/* The tank-size selection screen. */
+#tank-setup-screen {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  text-align: center;
+  background-color: #fff4d6;
+  border: 3px solid #237b80;
+  border-radius: 24px;
+}
+
+.tank-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.tank-option {
+  min-height: 100px;
+  padding: 20px;
+  background-color: #ffe08a;
+  color: #432c20;
+  border: 3px solid #237b80;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tank-option:hover {
+  background-color: #ffd15c;
+}
+
+.tank-option:focus-visible {
+  outline: 3px solid #176579;
+  outline-offset: 4px;
+}
+
+
+/* Required substrate choices and a preview made with temporary shapes. */
+#substrate-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 2px solid #237b80;
+  border-radius: 14px;
+  padding: 16px;
+}
+#substrate-options label {
+  padding: 12px 20px;
+  background: #ffe08a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#substrate-options input { accent-color: #176579; }
+#continue-to-plants {
+  padding: 12px 24px;
+  background: #ffe08a;
+  color: #432c20;
+  border: 3px solid #237b80;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+#continue-to-plants:disabled { opacity: 0.5; cursor: not-allowed; }
+#continue-to-plants:focus-visible,
+#substrate-options input:focus-visible { outline: 3px solid #176579; outline-offset: 4px; }
+.aquarium-sand[data-substrate="rocks"] {
+  background-color: #768d98;
+  background-image: radial-gradient(ellipse at center, #bdcbd1 45%, #526c79 48%, transparent 52%);
+  background-size: 48px 32px;
+  border-top-color: #526c79;
+}
+.aquarium-sand[data-substrate="gravel"] {
+  background-color: #aa815b;
+  background-image: radial-gradient(circle, #f5c98b 35%, transparent 42%);
+  background-size: 10px 10px;
+  border-top-color: #d7ae78;
+}
+
+
+/* Temporary plant shapes: taller plants sit behind the smaller ones. */
+#plant-layer { position: absolute; inset: 0; pointer-events: none; }
+.tank-plant { position: absolute; width: 12%; transform: translateX(-50%); }
+.tank-plant.background { height: 55%; bottom: 14%; z-index: 1; }
+.tank-plant.midground { height: 30%; bottom: 10%; z-index: 2; }
+.tank-plant.foreground { height: 12%; bottom: 5%; z-index: 3; }
+.plant-leaf {
+  position: absolute;
+  bottom: 0;
+  left: 40%;
+  width: 24%;
+  border-radius: 80% 20% 60% 40%;
+  background: var(--leaf-color);
+  border: 2px solid #18663a;
+  transform-origin: bottom center;
+  transform: rotate(var(--leaf-angle));
+}
+.tank-plant.round .plant-leaf { width: 35%; border-radius: 50%; }
+.tank-plant.narrow .plant-leaf { width: 12%; border-radius: 90% 10% 0 0; }
+#plant-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.plant-group { padding: 16px; border: 2px solid #237b80; border-radius: 14px; }
+.plant-group h4 { margin: 0 0 12px; }
+.plant-group button, #planted-list button {
+  padding: 10px 14px;
+  color: #432c20;
+  background: #ffe08a;
+  border: 2px solid #237b80;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.plant-group button { display: block; width: 100%; margin-top: 8px; }
+.plant-group button:hover, #planted-list button:hover { background: #ffd15c; }
+.plant-group button:focus-visible, #planted-list button:focus-visible {
+  outline: 3px solid #176579; outline-offset: 3px;
+}
+#planted-list { padding: 0; list-style: none; }
+#planted-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 10px 0; }
+
+
+/* Leaves receive pointer input while empty space stays easy to click through. */
+.tank-plant { pointer-events: none; touch-action: none; }
+.plant-leaf { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.tank-plant.dragging .plant-leaf { cursor: grabbing; }
+.tank-plant:focus-visible { outline: 3px dashed #fff4d6; outline-offset: 4px; }
+#fish-layer { pointer-events: none; }
+#fish-layer .tank-fish { pointer-events: auto; }
+
+
+/* Simple setup controls and temporary decorations. */
+.setup-navigation { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.setup-navigation button, #decor-list button {
+  padding: 10px 16px; border: 2px solid #237b80; border-radius: 12px;
+  background: #ffe08a; color: #432c20; font: inherit; cursor: pointer;
+}
+.setup-navigation button:hover, #decor-list button:hover { background: #ffd15c; }
+.setup-navigation button:focus-visible, #decor-list button:focus-visible,
+.equipment-options input:focus-visible, .equipment-options select:focus-visible {
+  outline: 3px solid #176579; outline-offset: 4px;
+}
+#decor-list { padding: 0; list-style: none; }
+#decor-list li { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+#decor-layer, #equipment-layer { position: absolute; inset: 0; pointer-events: none; }
+.tank-decor { position: absolute; bottom: 9%; width: 16%; height: 20%; transform: translateX(-50%); z-index: 2; pointer-events: none; touch-action: none; }
+.decor-body { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.rock .decor-body { background: #8fa4b0; border: 3px solid #425965; border-radius: 48% 55% 18% 22%; }
+.tank-decor.driftwood { width: 24%; height: 12%; }
+.driftwood .decor-body { background: #9b643c; border: 3px solid #623c29; border-radius: 35% 18% 25% 30%; transform: rotate(-8deg); }
+.driftwood .decor-body::after { content: ""; position: absolute; width: 40%; height: 35%; background: #9b643c; border: 3px solid #623c29; bottom: 65%; left: 45%; transform: rotate(-30deg); border-radius: 40%; }
+.tank-decor.dragging .decor-body { cursor: grabbing; }
+.tank-decor:focus-visible { outline: 3px dashed #fff4d6; outline-offset: 4px; }
+.equipment-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.equipment-options fieldset { min-width: 0; border: 2px solid #237b80; border-radius: 14px; padding: 16px; }
+.equipment-options legend { font-weight: bold; }
+.equipment-options label { display: block; margin: 12px 0; }
+.equipment-options select { max-width: 100%; font: inherit; padding: 8px; }
+.equipment-options input[type="range"] { width: 100%; }
+.equipment-options p { font-size: 0.9rem; }
+#filter-shape { position: absolute; left: 3%; bottom: 16%; width: 9%; height: 30%; border: 3px solid #344b58; border-radius: 8px; background: repeating-linear-gradient(0deg, #59747e 0 8px, #344b58 8px 11px); }
+#filter-shape[data-type="hang-on-back"] { top: 3%; bottom: auto; height: 23%; width: 13%; background: #59747e; }
+#heater-shape { position: absolute; right: 4%; top: 12%; width: 4%; height: 46%; border: 3px solid #344b58; border-radius: 12px; background: #adc7d1; }
+#filter-shape span, #heater-shape span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: bold; }
+#filter-shape::before, #heater-shape::before { content: ""; display: block; margin: 5px auto; width: 8px; height: 8px; background: #334750; border: 1px solid #fff; border-radius: 50%; }
+#filter-shape[data-on="true"]::before { background: #93ed50; }
+#heater-shape[data-on="true"]::before { background: #ff8640; }
+#light-shape { position: absolute; top: 0; left: 20%; width: 60%; height: 3%; background: #596975; border: 2px solid #344b58; border-radius: 8px; }
+#light-shape[data-lit="true"] { background: var(--light-color); box-shadow: 0 5px var(--glow-size) var(--light-color); }
+#light-shade { position: absolute; inset: 0; background: #0a1932; pointer-events: none; z-index: 8; }
+
+/* Color is a visual overlay, leaving plants and decorations draggable. */
+#light-tint { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+
+
+/* The empty setup fills visibly when the player adds water. */
+.aquarium { background: #d8edef; }
+#tank-water {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, #70eeeb, #24bdcd);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.8s ease;
+}
+.aquarium[data-filled="true"] #tank-water { transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) { #tank-water { transition: none; } }
+.cycle-guidance { padding: 16px; margin: 16px 0; background: #e2f2db; border: 2px solid #237b80; border-radius: 14px; }
+.cycle-guidance h4 { margin: 0 0 8px; }
+.cycle-guidance p { margin: 0; }
+.cycle-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.water-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.water-cards > div { padding: 16px; border: 2px solid #237b80; border-radius: 12px; background: white; }
+.water-cards p { margin-bottom: 0; }
+#cycle-step details { margin: 16px 0; }
+#cycle-step summary { cursor: pointer; font-weight: bold; }
+#water-numbers { display: grid; grid-template-columns: 1fr 1fr; max-width: 400px; gap: 8px; }
+#water-numbers dd { margin: 0; }
+#cycle-feedback { min-height: 1.5em; }
+
+
+#cycle-steps { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style-position: inside; }
+#cycle-steps li { padding: 10px 12px; border: 2px solid #237b80; border-radius: 10px; }
+#cycle-steps li[aria-current="step"] { background: #ffe08a; font-weight: bold; }
+#cycle-progress-state { font-weight: bold; }
+#cycle-next-action { margin-top: 18px; padding: 14px 24px; border: 3px solid #176579; border-radius: 14px; background: #ffe08a; color: #432c20; font: inherit; font-weight: bold; cursor: pointer; }
+#cycle-next-action:hover { background: #ffd15c; }
+#cycle-next-action:focus-visible { outline: 3px solid #176579; outline-offset: 4px; }
+#cycle-next-action:disabled { opacity: 0.6; cursor: default; }
+#one-day-check { margin-top: 16px; padding-top: 14px; border-top: 1px solid #237b80; }
+#one-day-check li { margin: 8px 0; }
+#check-timing { margin-top: 12px; font-weight: bold; }
+#test-meaning { padding: 12px; border-left: 4px solid #237b80; background: #fff9e9; }
+
+
+.setup-confirmation {
+  box-sizing: border-box; width: min(620px, calc(100% - 32px)); max-height: 85vh;
+  overflow-y: auto; padding: 24px; border: 3px solid #237b80; border-radius: 20px;
+  background: #fff4d6; color: #432c20; font: inherit;
+}
+.setup-confirmation::backdrop { background: rgb(0 50 60 / 50%); }
+.setup-confirmation h2 { margin-top: 0; }
+#setup-review { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr); gap: 12px 16px; padding: 16px; background: #fffaf0; border-radius: 12px; }
+#setup-review dt { font-weight: bold; }
+#setup-review dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) { #setup-review { grid-template-columns: 1fr; gap: 6px; } #setup-review dd { margin-bottom: 12px; } }
+
+
+/* Consistent care cards, with all species available to browse. */
+#fish-picker { width: min(1000px, calc(100% - 24px)); max-width: 1000px; }
+.fish-picker-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.fish-picker-heading h2 { margin: 0; }
+.fish-picker-layout { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+#fish-picker #fish-list { grid-template-columns: 1fr; margin-top: 0; }
+#fish-facts { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); gap: 12px; }
+#fish-facts dt { font-weight: bold; }
+#fish-facts dd { margin: 0; }
+#fish-care-card { border-top: 2px solid #237b80; }
+#fish-care-card details { margin: 16px 0; }
+#fish-care-card summary, #fish-roster summary { cursor: pointer; font-weight: bold; }
+#fish-care-card label { display: block; margin-top: 20px; font-weight: bold; }
+#fish-quantity { width: 80px; padding: 10px; margin: 10px 8px 0 0; font: inherit; }
+#close-fish-picker, #fish-group-quantity, #fish-roster-list button {
+  padding: 10px 14px; font: inherit; color: #432c20; background: #ffe08a;
+  border: 2px solid #237b80; border-radius: 12px; cursor: pointer;
+}
+#close-fish-picker:focus-visible, #fish-group-quantity:focus-visible, #fish-quantity:focus-visible,
+#confirm-fish-button:focus-visible, #fish-roster-list button:focus-visible { outline: 3px solid #176579; outline-offset: 3px; }
+#fish-check-status, #fish-cycle-note { padding: 12px; background: #e2f2db; border-radius: 10px; }
+#fish-warnings, #community-warnings { padding-left: 20px; }
+#fish-warnings li, #community-warnings li { margin: 10px 0; }
+#fish-quantity-error { color: #8c301b; }
+.fish-check-limits { font-size: 0.9rem; }
+#fish-sources a { overflow-wrap: anywhere; }
+#fish-roster { margin-top: 24px; border-top: 2px solid #237b80; padding-top: 12px; }
+#fish-roster-list { padding: 0; list-style: none; }
+#fish-roster-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+@media (max-width: 650px) {
+  .fish-picker-layout { grid-template-columns: 1fr; }
+  #fish-picker #fish-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fish-facts { grid-template-columns: 1fr; gap: 6px; }
+  #fish-facts dd { margin-bottom: 8px; }
+}
+
+#fish-check-status[data-has-warnings="true"] { background: #ffe7b3; }
+.fish-picker-heading { position: sticky; top: -24px; z-index: 4; background: #fff4d6; padding: 12px 0; }
+#fish-care-card { scroll-margin-top: 75px; }
+
+/* Simple shrimp placeholder, near the aquarium floor. */
+.tank-shrimp .fish-body { width: 38px; height: 16px; background: #f46c65; border-color: #973e40; border-radius: 55% 65% 35% 45%; }
+.tank-shrimp .fish-body::before { border-right-color: #f46c65; }
+
+#care-step { margin-top: 24px; }
+#care-step select { font: inherit; padding: 10px; max-width: 100%; margin: 8px 0; }
+#care-step label { display: block; font-weight: bold; }
+#care-animal-needs { padding-left: 22px; }
+#care-animal-needs li { margin: 8px 0; }
+#care-feedback { padding: 12px; background: #ffe7b3; border-radius: 12px; }
+
+/* Motion only mirrors game state; it never changes feeding or chemistry. */
+#food-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.food-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #9c5328; border: 1px solid #633716; }
+.food-dot.meal { background: #ffdc79; }
+#motion-toggle { margin: 8px 0; padding: 8px 12px; font: inherit; }
+.tank-fish .fish-body { transform: scaleX(var(--fish-facing, 1)); }
+.tank-shrimp .fish-body::before { background: #f46c65; }
+
+
+/* Physical front proportions; fit vertically without distorting the tank. */
+.aquarium {
+  aspect-ratio: var(--tank-ratio, 1.666667);
+  max-height: none;
+  max-width: calc(58vh * var(--tank-ratio, 1.666667));
+  margin-inline: auto;
+}
+.tank-fish.animal-art { max-width: none; }
+.tank-fish.animal-art .fish-body {
+  width: 100%; height: auto; aspect-ratio: var(--animal-ratio);
+  background: transparent; border: 0; border-radius: 0; overflow: hidden;
+}
+.tank-fish.animal-art .fish-body::before { content: none; }
+.tank-fish.animal-art .fish-body img {
+  position: absolute; max-width: none; object-fit: fill;
+  pointer-events: none; user-select: none;
+}
+/* Labels do not inflate the physical sprite or clutter small schooling fish. */
+.animal-art .fish-name {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 140px; padding: 3px 6px;
+  background: #fff4d6; border-radius: 6px; opacity: 0; pointer-events: none;
+}
+.animal-art .remove-fish { opacity: 0; }
+.animal-art:hover, .animal-art:focus-within { z-index: 10; }
+.animal-art:hover .fish-name, .animal-art:focus-within .fish-name,
+.animal-art:hover .remove-fish, .animal-art:focus-within .remove-fish { opacity: 1; }
+.animal-scale-note { font-size: 0.85rem; line-height: 1.5; }
+@media (hover: none) { .animal-art .remove-fish { display: none; } }

@@ -1,0 +1,3 @@
+December 1, 2026 — built-in image edit of sponge-filter-v1.png.
+Prompt: edit only the flexible airline. Preserve foam cylinder, base, lift tube, outlet, positions, colors and transparent canvas. Replace upward-cut hose with a shallow curve exiting horizontally through the left canvas edge around 14% height, without a visible terminal cap. No tube at top edge.
+The game positions the sprite at the left tank boundary. Original asset retained.

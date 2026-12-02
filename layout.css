@@ -1,0 +1,91 @@
+body { padding:14px; }
+#game-screen main { max-width:1800px; width:100%; }
+#game-screen main > section { padding:0; border:0; background:transparent; box-shadow:none; }
+#game-screen header { margin-bottom:14px; padding:8px 32px; }
+#game-screen header h1 { font-size:36px; }
+#game-screen header p { display:none; }
+.aquarium-workspace { display:grid; grid-template-columns:125px minmax(0,1fr) 190px; gap:14px; align-items:start; }
+.category-nav { display:grid; gap:9px; }
+.category-nav button,.tank-check-panel,.bottom-dock,.tank-action-bar button { background:#fff4d6; border:3px solid #237b80; border-radius:22px; }
+.category-nav button { min-height:84px; font-size:18px; font-weight:bold; padding:6px; }
+.category-nav img { display:block; margin:auto; width:70px; height:48px; object-fit:contain; }
+.category-nav button[aria-pressed=true] { background:#ffe08a; box-shadow:inset 0 0 0 2px #fff4d6; }
+.category-nav button:disabled { opacity:.5; }
+.tank-stage { min-width:0; }
+#game-screen #aquarium-title { width:fit-content; max-width:100%; margin:0 auto 8px; padding:8px 24px; border:2px solid #237b80; border-radius:22px; background:#fff4d6; font-size:18px; text-align:center; }
+#game-screen .aquarium { max-width:100%; width:100%; max-height:none; margin:0; }
+.tank-check-panel { padding:18px 12px; }
+.tank-check-panel h2 { font-size:24px; margin:0 0 14px; }
+.tank-check-panel p { font-size:14px; line-height:1.5; }
+.tank-check-panel button { width:100%; margin:6px 0; }
+button { transition:background .15s; }
+.tank-check-panel button,.bottom-dock button,.info-dialog button,#motion-toggle,.tank-action-bar button { padding:10px 14px; border:2px solid #237b80; border-radius:12px; background:#ffe08a; }
+button:hover:not(:disabled) { filter:brightness(1.04); }
+.tank-action-bar { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.bottom-dock { grid-column:2 / 4; padding:18px 22px; max-height:340px; overflow:auto; overscroll-behavior:contain; }
+.bottom-dock h3 { margin:0 0 12px; }
+.bottom-dock p { line-height:1.45; }
+.bottom-dock details { margin:12px 0; }
+.bottom-dock summary { cursor:pointer; font-weight:bold; }
+.legacy-entry { display:none!important; }
+.observing .bottom-dock { display:none; }
+.info-dialog { max-width:780px; width:calc(100% - 32px); max-height:85vh; overflow:auto; padding:24px; border:3px solid #237b80; border-radius:24px; background:#fff4d6; }
+.info-dialog::backdrop { background:#003c4777; }
+#fish-list .fish-choice { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; min-height:125px; }
+.fish-preview { width:100%; height:85px; object-fit:contain; }
+#fish-picker { width:min(1150px,calc(100% - 32px)); max-height:90vh; }
+#filter-shape,#filter-shape[data-type='hang-on-back'],#heater-shape,#light-shape,#light-shape[data-lit='true'] { background:none; border:0; border-radius:0; }
+#filter-shape { width:12%; height:35%; }
+#filter-shape[data-type='hang-on-back'] { height:30%; }
+#heater-shape { width:8%; height:48%; }
+#light-shape { top:-1%; height:12%; }
+#equipment-layer img { width:100%; height:100%; object-fit:contain; }
+#filter-shape::before,#heater-shape::before { position:absolute; right:15%; top:18%; z-index:1; }
+#light-shape[data-lit='true'] { box-shadow:none; filter:drop-shadow(0 5px 6px var(--light-color)); }
+#equipment-layer [data-on='false'] img { filter:brightness(.65); }
+.equipment-preview { display:block; width:90px; height:70px; object-fit:contain; margin:auto; }
+#plant-catalog { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.plant-group { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px; }
+.plant-group h4 { grid-column:1/-1; }
+.plant-group button { font-size:14px; margin:0; padding:6px; }
+.scenery-thumbnail { height:58px; }
+@media(min-width:1500px){.aquarium-workspace{grid-template-columns:145px minmax(0,1fr) 210px;} .bottom-dock{max-height:350px;}}
+@media(max-width:900px){.aquarium-workspace{grid-template-columns:95px minmax(0,1fr);} .tank-check-panel{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;} .tank-check-panel h2{margin:0;font-size:18px;} .tank-check-panel button{width:auto;} .bottom-dock{grid-column:1/-1;} .category-nav button{font-size:14px;} }
+@media(max-width:560px){body{padding:8px;} .aquarium-workspace{display:flex;flex-direction:column;} .category-nav{display:flex;width:100%;gap:4px;} .category-nav button{flex:1;min-width:0;min-height:64px;font-size:11px;border-radius:12px;} .category-nav img{width:40px;height:32px;} .tank-stage,.bottom-dock,.tank-check-panel{width:100%;} #plant-catalog{grid-template-columns:1fr;} .bottom-dock{max-height:400px;padding:14px;} #game-screen header h1{font-size:28px;} }
+#equipment-layer #light-shape img { object-fit:fill; }
+#heater-shape { width:12%; }
+#equipment-layer span { display:none; }
+#filter-shape::before,#heater-shape::before { display:none; }
+#fish-picker { max-width:1150px; }
+.fish-picker-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+#fish-picker #fish-list { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:60vh; overflow:auto; padding:4px; }
+@media(max-width:650px){.fish-picker-layout{grid-template-columns:1fr;} #fish-picker #fish-list{max-height:38vh;} }
+/* Lamp is a sibling above the tank, not an object submerged in its water. */
+.lamp-mount { position:relative; height:62px; margin-bottom:-5px; pointer-events:none; z-index:2; }
+.lamp-mount #light-shape { position:absolute; top:auto; bottom:0; left:15%; width:70%; height:62px; overflow:hidden; filter:none; }
+.lamp-mount #light-shape img { display:block; position:absolute; width:100%; height:125px; left:0; bottom:-28px; object-fit:fill; }
+.lamp-mount #light-shape[data-lit='true'] { filter:drop-shadow(0 3px 4px var(--light-color)); }
+#equipment-layer #heater-shape[data-on='false'] img { filter:none; }
+#filter-shape[data-type='sponge'] { width:15%; height:37%; }
+@media(max-width:560px){.lamp-mount{height:40px;} .lamp-mount #light-shape{height:40px;} .lamp-mount #light-shape img{height:80px;bottom:-18px;}}
+#filter-shape[data-type='sponge'] { bottom:14%; }
+
+.feeding-controls h4 { margin:10px 0; }
+.feeding-controls label { display:inline-block; margin-right:8px; font-weight:bold; }
+.feeding-controls select { margin-right:18px!important; }
+.feeding-controls .setup-navigation { margin:12px 0; }
+.feeding-controls #care-feedback:empty { display:none; }
+.mini-tank-icon { display:block; width:65px; height:44px; margin:3px auto 7px; border:4px solid #176579; border-radius:6px; background:linear-gradient(to bottom,#c9ffff 0 8%,#52d6db 8% 76%,#f7d792 76%); box-shadow:0 3px 0 #12606a; }
+#filter-shape[data-type='hang-on-back'] { top:-1%; height:48%; width:19%; }
+@media(max-width:560px){.mini-tank-icon{width:38px;height:29px;margin:0 auto 3px;border-width:3px;} .feeding-controls label{display:block;} }
+.feeding-selectors { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.feeding-selectors > div { min-width:0; }
+#care-step .feeding-selectors label { display:block; margin:0; }
+#care-step .feeding-selectors select { width:100%; margin:6px 0!important; background:#fffaf0; border:2px solid #237b80; border-radius:10px; }
+.feeding-controls h4 { display:none; }
+#care-food-help { margin:6px 0; }
+@media(max-width:560px){.feeding-selectors{grid-template-columns:1fr;gap:6px;}}
+/* The airline continues through the left tank boundary, without an exposed end. */
+#filter-shape[data-type='sponge'] { left:-1px; }
+/* The cord continues through the right edge, just as the airline does on the left. */
+#heater-shape { right:-1px; }

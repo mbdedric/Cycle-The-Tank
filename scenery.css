@@ -1,0 +1,38 @@
+/* Illustrated scenery; game controls and saved placements remain live elements. */
+body { background:#80d8cf url('assets/scenery/room-background-v1.png') center / cover fixed; }
+#title-screen { position:relative; min-height:calc(100vh - 48px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(20px,5vw,80px); border:3px solid #176579; border-radius:28px; background:#80d8cf url('assets/scenery/title-background-v1.png') center / cover; overflow:hidden; }
+.title-card { width:min(440px,100%); padding:32px; border:3px solid #176579; border-radius:30px; background:#fff4d6f5; box-shadow:0 7px 0 #17657930; text-align:center; }
+#title-screen h1 { font-size:clamp(38px,4.4vw,64px); line-height:1.05; margin:0 0 20px; }
+.title-card p { line-height:1.5; }
+.title-card button { display:block; width:100%; margin-top:14px; }
+#title-screen > aside { max-width:440px; background:#fff4d6f5!important; }
+#tank-setup-screen, main > section, dialog { box-shadow:0 8px 0 #17657925; }
+#game-screen header { width:fit-content; max-width:100%; margin:0 auto 24px; padding:12px 36px; border:3px solid #176579; border-radius:50% / 22%; background:#fff4d6; }
+#game-screen header h1 { margin:0; }
+#game-screen header p { margin:8px 0; }
+button { font:inherit; color:#472c20; cursor:pointer; }
+button:disabled { cursor:not-allowed; }
+button:focus-visible, .tank-plant:focus-visible, .tank-decor:focus-visible { outline:3px solid #a54f15; outline-offset:4px; }
+.scenery-sprite { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; -webkit-user-drag:none; }
+.scenery-sprite:active { cursor:grabbing; }
+.tank-plant.foreground { width:18%; height:19%; }
+.tank-plant.midground { width:24%; height:38%; }
+.tank-plant.background { width:29%; height:65%; }
+.tank-decor.rock { width:24%; height:30%; }
+.tank-decor.driftwood { width:34%; height:32%; }
+.scenery-thumbnail { display:block; width:100%; height:86px; object-fit:contain; margin-bottom:6px; }
+.aquarium-sand[data-substrate='sand'] { background:#f7d792 url('assets/scenery/sand-v1.png') center / 240px; }
+.aquarium-sand[data-substrate='gravel'] { background:#bfa782 url('assets/scenery/gravel-v1.png') center / 190px; }
+.aquarium-sand[data-substrate='rocks'] { background:#8b9599 url('assets/scenery/rocks-v1.png') center / 220px; }
+#substrate-options label { overflow:hidden; }
+#substrate-options label::before { content:''; display:block; height:65px; margin-bottom:10px; border-radius:10px; background-size:150px; }
+#substrate-options label:has([value='sand'])::before { background-image:url('assets/scenery/sand-v1.png'); }
+#substrate-options label:has([value='gravel'])::before { background-image:url('assets/scenery/gravel-v1.png'); }
+#substrate-options label:has([value='rocks'])::before { background-image:url('assets/scenery/rocks-v1.png'); }
+#tank-water::after { content:''; position:absolute; inset:0 0 auto; height:5%; border-top:3px solid #d9ffffb0; background:repeating-linear-gradient(174deg,transparent 0 12px,#e5ffff88 14px 16px,transparent 19px 30px); pointer-events:none; }
+@media(max-width:700px) { body { padding:12px; } #title-screen { min-height:calc(100vh - 24px); padding:20px; background-position:65% center; justify-content:flex-end; } .title-card { padding:22px; } #game-screen header { padding:12px 20px; border-radius:24px; } #game-screen header h1 { font-size:30px; } }
+.title-card button, #continue-game { padding:16px 24px; border:3px solid #237b80; border-radius:18px; background:#ffe08a; font-size:22px; font-weight:bold; }
+.title-card button:hover { background:#ffd15c; }
+#title-screen > aside { margin:18px 0 0!important; align-self:flex-start; font-size:14px; }
+#title-screen > aside h2 { font-size:18px; }
+#title-screen > aside p { margin:8px 0; }

@@ -1,0 +1,14 @@
+Generated scenery, December 1, 2026. Direction: original Cycle the Tank concept; bright turquoise room, cream panels, dark teal outlines, warm wood, lush green foliage. Title background keeps left side quiet for live HTML controls. Room background has empty center for actual game. Six botanical sprites and rock/driftwood have transparent backgrounds; sand/gravel/rocks are repeating opaque textures. Original generated files preserved. No UI text baked into backgrounds.
+title-background b6856996-c311-4680-8bf5-254b4418fed7
+room-background 8ae1dc80-d41e-4e4a-9082-d40894ce8491
+marsilea 893c2204-3565-42ab-975c-c2a497f487aa
+staurogyne e071bd58-b519-4093-ada9-9f31f5e8d8d2
+anubias 4eb5d4bd-2431-422e-82c9-444fa69f66bf
+java-fern e9c199c8-2e37-49f4-85fd-2b5c4dd49989
+amazon-sword d6dda426-a62f-49ae-9fcd-20bdafdaa374
+vallisneria 467e932a-b603-4fe6-a7b6-04557b05426b
+rock 93f78518-a136-4b15-9f91-d7ae2409a792
+driftwood a356c3b2-b831-4541-8179-d3f3e3a38948
+sand 1d9e917b-7d50-44fe-ab17-b75afaa586db
+gravel 285a130a-9a4f-4eda-a49c-cfd8b760ff69
+rocks 8b8c1a9b-25e9-4fe0-8f64-b11b7df5798e
