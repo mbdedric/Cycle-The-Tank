@@ -32,7 +32,7 @@ function syncWorkspace(){
  navItems.forEach(({b,step})=>{b.disabled=!!step&&step!=='substrate'&&selectedSubstrate===null;b.setAttribute('aria-pressed',String(!!step&&!document.getElementById(step+'-step').hidden));});
  careNav.disabled=!careState.started;waterNav.disabled=selectedSubstrate===null;
  const status=(selectedTank?selectedTank.label:'Choose a tank')+' · '+(careState.started?'Daily care':canAddFish()?'Ready for animals':cycleState.filled?'Preparing water':'Decorating');
- const title=(careState.started?'My aquarium — ':'Build your aquarium — ')+(selectedTank?selectedTank.label:'');if(selectedTank&&aquariumTitle.textContent!==title)aquariumTitle.textContent=title;
+ const title=(tankName ? tankName + ' — ' : careState.started?'My aquarium — ':'Build your aquarium — ')+(selectedTank?selectedTank.label:'');if(selectedTank&&aquariumTitle.textContent!==title)aquariumTitle.textContent=title;
  const target=document.getElementById('quick-tank-status');if(target.textContent!==status)target.textContent=status;
 }
 new MutationObserver(syncWorkspace).observe(bottomDock,{subtree:true,attributes:true,attributeFilter:['hidden']});
@@ -91,10 +91,26 @@ function groundPlantArtwork(){
   img.style.clipPath='inset(0 0 '+rootDepth+'px 0)';
  });
 }
+function syncHobLayout(){
+ const shape=document.getElementById('filter-shape');
+ const hob=equipment.filter.type==='hang-on-back';
+ if(hob){
+  if(shape.parentElement!==tankStage)tankStage.append(shape);
+  const img=shape.querySelector('img');
+  const height=tankVisual.clientHeight*.65;
+  shape.style.height=height+'px'; shape.style.width=(height*(img.naturalWidth||1)/(img.naturalHeight||1))+'px';
+  shape.style.top=(tankVisual.offsetTop-height*.39)+'px';
+  shape.style.left=(tankVisual.offsetLeft+tankVisual.clientWidth*.06)+'px';
+ }else{
+  if(shape.parentElement!==document.getElementById('equipment-layer'))document.getElementById('equipment-layer').append(shape);
+  ['height','top','left'].forEach(prop=>shape.style.removeProperty(prop));
+ }
+}
 function syncSpongeLayout(){
  const shape=document.getElementById('filter-shape'),img=shape.querySelector('img');
  if(equipment.filter.type==='sponge'&&img?.naturalWidth&&shape.clientHeight){shape.style.width=(shape.clientHeight*img.naturalWidth/img.naturalHeight)+'px';}
  else shape.style.removeProperty('width');
+ syncHobLayout();
 }
 const groundingObserver=new ResizeObserver(()=>{groundPlantArtwork();syncSpongeLayout();syncHeaterLayout();});groundingObserver.observe(tankVisual);
 new MutationObserver(groundPlantArtwork).observe(plantLayer,{childList:true});
@@ -110,3 +126,14 @@ function syncHeaterLayout(){
 }
 document.getElementById('heater-shape').addEventListener('load',syncHeaterLayout,true);
 syncHeaterLayout();
+
+const tankNameLabel=document.createElement('label');tankNameLabel.textContent='Tank name';
+const tankNameInput=document.createElement('input');tankNameInput.id='tank-name';tankNameInput.maxLength=40;tankNameInput.placeholder='My aquarium';
+tankNameLabel.append(tankNameInput);saveDialog.prepend(tankNameLabel);
+tankNameInput.addEventListener('change',()=>{tankName=tankNameInput.value.trim();syncWorkspace();});
+saveDialog.addEventListener('toggle',()=>{tankNameInput.value=tankName;});
+const renameTank=uiButton(actionBar,'Name tank',()=>{tankNameInput.value=tankName;saveDialog.showModal();tankNameInput.focus();});
+const dayBadge=document.createElement('p');dayBadge.className='game-day-badge';dayBadge.setAttribute('aria-live','polite');checksPanel.prepend(dayBadge);
+function syncDayBadge(){dayBadge.textContent='Day '+cycleState.day;}
+new MutationObserver(syncDayBadge).observe(document.getElementById('care-day'),{childList:true,characterData:true,subtree:true});
+document.addEventListener('click',()=>queueMicrotask(syncDayBadge));syncDayBadge();

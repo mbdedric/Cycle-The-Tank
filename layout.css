@@ -89,3 +89,17 @@ button:hover:not(:disabled) { filter:brightness(1.04); }
 #filter-shape[data-type='sponge'] { left:-1px; }
 /* The cord continues through the right edge, just as the airline does on the left. */
 #heater-shape { right:-1px; }
+
+/* HOB spillway sits at the rim; its intake extends into the water. */
+.tank-stage { position:relative; }
+.tank-stage > #filter-shape { position:absolute; bottom:auto; pointer-events:none; z-index:3; }
+.tank-stage > #filter-shape img { width:100%; height:100%; object-fit:contain; }
+.tank-stage > #filter-shape span { display:none; }
+#fish-layer, #plant-layer, #decor-layer { z-index:auto; }
+.game-day-badge { font-weight:bold; font-size:1.2rem; text-align:right; color:#176579; }
+.animal-name-row label { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.animal-name-row input, #tank-name { max-width:100%; box-sizing:border-box; padding:8px; font:inherit; border:2px solid #237b80; border-radius:8px; }
+#tank-name { display:block; margin:8px 0 16px; }
+
+/* Tilt only the artwork; names and controls stay level. */
+.tank-fish .fish-body { transform:rotate(var(--fish-tilt, 0deg)) scaleX(var(--fish-facing, 1)); }

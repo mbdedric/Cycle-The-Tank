@@ -1,5 +1,6 @@
 // Browse every species; adding fish still requires a completed cycle.
 const profileFor = (name) => fishProfiles.find((profile) => profile.name === name);
+let tankName = '';
 const fishUI = (id) => document.getElementById(id);
 
 function fishQuantity() {
@@ -110,7 +111,20 @@ function showFishCare() {
 
 function refreshFishPicker() {
   const profile = profileFor(selectedSpecies);
-  fishUI('fish-cycle-note').textContent = canAddFish() ? 'Cycle check passed. Review the care card and warnings before adding animals.' : 'You can browse every species now. Finish water preparation and pass the cycle check before adding animals.';
+  let reason = 'Ready to add animals. Review their care needs and community warnings.';
+  let action = '';
+  if (!cycleState.proven || !cycleState.filled || !cycleState.conditioned) { reason = 'Finish water preparation and pass the cycle check before adding animals.'; action = 'Water & cycling'; }
+  else if (!filterRunning()) { reason = 'Turn on your filter before adding more animals.'; action = 'Equipment'; }
+  else if (!testIsCurrent()) { reason = 'Your water test is out of date. Test again after advancing a day or changing water. This is not a fish-count limit.'; action = 'Test water now'; }
+  else if (!cycleClear() || cycleState.nitrate > 20) { reason = 'The latest water check needs attention: ammonia ' + cycleState.ammonia.toFixed(2) + ', nitrite ' + cycleState.nitrite.toFixed(2) + ', nitrate ' + cycleState.nitrate.toFixed(2) + '. Use Daily care to improve the water, then test again. Your completed cycle is still recorded.'; action = 'Daily care'; }
+  fishUI('fish-cycle-note').textContent = reason;
+  let resolve = fishUI('fish-water-action');
+  if (!resolve) { resolve = document.createElement('button'); resolve.id = 'fish-water-action'; resolve.type = 'button'; fishUI('fish-cycle-note').after(resolve); }
+  resolve.hidden = !action; resolve.textContent = action;
+  resolve.onclick = () => {
+    if (action === 'Test water now') { fishUI('test-water').click(); refreshFishPicker(); }
+    else { fishPicker.close(); showSetupStep(action === 'Equipment' ? 'equipment' : action === 'Daily care' ? 'care' : 'cycle'); }
+  };
   if (!profile) { confirmFishButton.disabled = true; return; }
   const count = aquariumFish.filter((item) => item.species === selectedSpecies).length;
   const quantity = fishQuantity();
@@ -144,6 +158,14 @@ function refreshFishRoster() {
     remove.addEventListener('click', () => removeAquariumFish(matches[matches.length - 1]));
     row.append(label, remove); list.appendChild(row);
   });
+  aquariumFish.forEach((fish, index) => {
+    const row = document.createElement('li'); row.className = 'animal-name-row';
+    const label = document.createElement('label'); label.textContent = fish.species + ' ' + (index + 1);
+    const input = document.createElement('input'); input.type = 'text'; input.maxLength = 40;
+    input.placeholder = 'Give me a name'; input.value = fish.name || '';
+    label.append(input); row.append(label); list.append(row);
+    input.addEventListener('change', () => { fish.name = input.value.trim(); input.value = fish.name; updateFishIdentity(fish); });
+  });
   const warnings = assessFishCommunity(aquariumFish);
   renderWarnings(fishUI('community-warnings'), warnings);
   if (!warnings.length) {
@@ -162,9 +184,15 @@ function removeAquariumFish(fish) {
   fishUI('browse-fish').focus();
 }
 
+function updateFishIdentity(fish) {
+  const text = fish.name ? fish.name + ' — ' + fish.species : fish.species;
+  fish.element.querySelector('.fish-name').textContent = text;
+  fish.element.setAttribute('aria-label', text);
+  fish.element.querySelector('.remove-fish').setAttribute('aria-label', 'Remove ' + text);
+}
 function addAquariumFish(species) {
   const shrimp = profileFor(species)?.kind === 'shrimp';
-  const fish = { species, x: 12 + Math.random() * 76, y: shrimp ? 72 + Math.random() * 8 : 15 + Math.random() * 45 };
+  const fish = { species, name: '', x: 12 + Math.random() * 76, y: shrimp ? 72 + Math.random() * 8 : 15 + Math.random() * 45 };
   const element = document.createElement('div'); element.className = 'tank-fish';
   if (shrimp) element.classList.add('tank-shrimp');
   element.style.left = fish.x + '%'; element.style.top = fish.y + '%';
@@ -174,7 +202,7 @@ function addAquariumFish(species) {
   const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-fish'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Remove ' + species);
   remove.addEventListener('click', () => removeAquariumFish(fish));
   element.append(body, label, remove); fishLayer.appendChild(element);
-  fish.element = element; aquariumFish.push(fish);
+  fish.element = element; element.tabIndex = 0; updateFishIdentity(fish); aquariumFish.push(fish);
 }
 
 fishProfiles.forEach((profile) => {
@@ -215,7 +243,7 @@ confirmFishButton.addEventListener('click', () => {
   if (typeof enterDailyCare === 'function') enterDailyCare();
 });
 // Re-check against changes made to the setup, including heater target and substrate.
-document.addEventListener('change', refreshFishViews);
+document.addEventListener('change', event => { if (!event.target.closest('.animal-name-row')) refreshFishViews(); });
 document.addEventListener('input', (event) => { if (event.target.id === 'heater-target') refreshFishViews(); });
 document.addEventListener('click', (event) => {
   if (event.target.closest('.plant-group button, #planted-list button, [data-add-decor], #decor-list button')) refreshFishViews();

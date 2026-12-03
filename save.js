@@ -27,16 +27,18 @@ cycleUI('confirm-new-game').onclick = () => {
 };
 function currentSave() {
   const stage = ['substrate','plants','decor','equipment','cycle','care'].find(name => !cycleUI(name+'-step').hidden) || 'substrate';
-  return { version: 1, environment: {...environmentState}, tank: selectedTank, substrate: selectedSubstrate, stage,
+  return { version: 1, tankName, environment: {...environmentState}, tank: selectedTank, substrate: selectedSubstrate, stage,
     plants: aquariumPlants.map(({species,zone,x}) => ({species,zone,x})),
     decorations: aquariumDecorations.map(({kind,x}) => ({kind,x})),
     equipment: JSON.parse(JSON.stringify(equipment)), cycle: JSON.parse(JSON.stringify(cycleState)),
-    care: {...careState}, animals: aquariumFish.map(f => ({species:f.species,x:f.x,y:f.y,care:{...initAnimalCare(f)}})),
+    care: {...careState}, animals: aquariumFish.map(f => ({species:f.species,name:f.name || '',x:f.x,y:f.y,care:{...initAnimalCare(f)}})),
     journal: [...cycleUI('cycle-log').children].map(item=>item.textContent),
     food: cycleUI('care-food').value, portion: cycleUI('care-portion').value };
 }
 function validateSave(s) {
   const num = (v,min=0,max=1e12) => typeof v === 'number' && Number.isFinite(v) && v>=min && v<=max;
+  const validName = v => v === undefined || (typeof v === 'string' && v.length <= 40);
+  if (!s || !validName(s.tankName) || !Array.isArray(s.animals) || !s.animals.every(f => f && validName(f.name))) return false;
   const bool = v => typeof v === 'boolean';
   const arr = v => Array.isArray(v) && v.length<=10000;
   if (!s || s.version!==1 || !['substrate','plants','decor','equipment','cycle','care'].includes(s.stage)) return false;
@@ -75,6 +77,7 @@ function saveProgress() {
 function restoreProgress(s) {
   restoringSave=true;
   try {
+    tankName = s.tankName || '';
     titleScreen.hidden=true;
     if(!s.tank){tankSetupScreen.hidden=false;tankSetupTitle.focus();}
     else {
@@ -92,7 +95,7 @@ function restoreProgress(s) {
       Object.assign(environmentState, s.environment || {temperatureF: s.cycle.filled && equipment.heater.installed && equipment.heater.on ? Math.max(72,equipment.heater.targetF) : 72, lightHours: 8, lastLightHours: null});
       cycleUI('light-hours').value=environmentState.lightHours;
       Object.assign(cycleState,s.cycle);Object.assign(careState,s.care);
-      s.animals.forEach(f=>{addAquariumFish(f.species);const animal=aquariumFish.at(-1);Object.assign(animal,{x:f.x,y:f.y,care:{...f.care}});animal.element.style.left=f.x+'%';animal.element.style.top=f.y+'%';});
+      s.animals.forEach(f=>{addAquariumFish(f.species);const animal=aquariumFish.at(-1);Object.assign(animal,{name:f.name || '',x:f.x,y:f.y,care:{...f.care}});updateFishIdentity(animal);animal.element.style.left=f.x+'%';animal.element.style.top=f.y+'%';});
       cycleUI('cycle-log').replaceChildren();s.journal.forEach(text=>{const item=document.createElement('li');item.textContent=text;cycleUI('cycle-log').append(item);});
       cycleUI('care-food').value=s.food;cycleUI('care-portion').value=s.portion;
       showSetupStep(s.stage,true);
