@@ -111,6 +111,11 @@ function advanceShrimp(fish,state,dt,width,height,active){
   const frame=surfaceFrame(state.surface.shape);
   if(frame){fish.x=(frame.x+state.contact[0]*frame.w)/width*100;fish.y=Math.min(floor,(frame.y+state.contact[1]*frame.h-halfH*.65)/height*100);}
  }
+ if(fish.x<state.left||fish.x>state.right){
+  state.surface=null;state.crawling=false;state.contact=null;
+  fish.x=motionClamp(fish.x,state.left,state.right);fish.y=floor;
+  state.floorTarget=fish.x;state.rest=motionRandom(1,3);
+ }
  if(!active)return;
  state.rest-=dt;
  if(state.rest>0)return;
@@ -124,6 +129,11 @@ function advanceShrimp(fish,state,dt,width,height,active){
   if(!f){state.surface=null;state.crawling=false;fish.y=floor;return;}
   targetX=(f.x+point[0]*f.w)/width*100;
   targetY=Math.min(floor,(f.y+point[1]*f.h-halfH*.65)/height*100);
+ }
+ if(targetX<state.left||targetX>state.right){
+  state.surface=null;state.crawling=false;state.contact=null;
+  fish.x=motionClamp(fish.x,state.left,state.right);fish.y=floor;
+  state.floorTarget=fish.x;state.rest=motionRandom(1,3);return;
  }
  const dx=(targetX-fish.x)*width/100,dy=(targetY-fish.y)*height/100,distance=Math.hypot(dx,dy);
  const step=width*.009*state.personality*dt;
