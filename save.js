@@ -1,6 +1,6 @@
 // One local save per browser/origin. Keep migrations explicit when changing this schema.
 const SAVE_KEY = 'cycle-the-tank.save.v1';
-let saveActive = false, restoringSave = false, savedGame = null, storedSaveExists = false, approvedDeveloper = false;
+let saveActive = false, restoringSave = false, savedGame = null, storedSaveExists = false;
 const saveStatus = document.createElement('p');
 saveStatus.id = 'save-status'; saveStatus.setAttribute('role', 'status');
 saveStatus.textContent = 'Progress saves in this browser. Use the same preview address to continue; clearing browser data removes the save.';
@@ -13,17 +13,14 @@ saveBar.append(saveStatus, newGameButton);document.body.prepend(saveBar);
 const resetDialog = document.createElement('dialog'); resetDialog.className = 'setup-confirmation';resetDialog.id = 'new-game-confirmation';resetDialog.setAttribute('aria-labelledby', 'new-game-title');
 resetDialog.innerHTML = '<h2 id="new-game-title">Replace your current tank?</h2><p>This removes the saved tank in this browser. This cannot be undone.</p><button type="button" id="cancel-new-game" autofocus>Keep my tank</button> <button type="button" id="confirm-new-game">Replace tank</button>';
 document.body.append(resetDialog);
-let resetAction = null;
-function askToReplace(action) { resetAction = action; resetDialog.showModal(); }
-cycleUI('cancel-new-game').onclick = () => { resetAction = null; resetDialog.close(); };
-resetDialog.addEventListener('cancel', () => { resetAction = null; });
+function askToReplace() { resetDialog.showModal(); }
+cycleUI('cancel-new-game').onclick = () => resetDialog.close();
 cycleUI('confirm-new-game').onclick = () => {
   try { localStorage.removeItem(SAVE_KEY); }
   catch { saveStatus.textContent = 'Could not clear the saved tank. Nothing was reset; check browser storage access.'; resetDialog.close(); return; }
   saveActive = false; storedSaveExists = false; savedGame = null;
-  const action = resetAction; resetAction = null; resetDialog.close();
-  if (action === 'developer') { approvedDeveloper = true; document.getElementById('developer-skip')?.click(); }
-  else location.reload();
+  resetDialog.close();
+  location.reload();
 };
 function currentSave() {
   const stage = ['substrate','plants','decor','equipment','cycle','care'].find(name => !cycleUI(name+'-step').hidden) || 'substrate';
@@ -110,14 +107,13 @@ try{
   if(raw!==null){const parsed=JSON.parse(raw);if(!validateSave(parsed))throw Error('Unsupported save');savedGame=parsed;continueButton.hidden=false;startGameButton.textContent='New Game';saveStatus.textContent='A saved tank is ready. Continue restores your setup and progress in this browser.';}
 }catch{saveStatus.textContent='Saved progress could not be read. It has not been overwritten. New Game lets you confirm a fresh start.';startGameButton.textContent='New Game';}
 continueButton.addEventListener('click',()=>{if(savedGame&&!saveActive)restoreProgress(savedGame);});
-newGameButton.addEventListener('click',()=>askToReplace('new'));
-// Capture before the original Start Game / developer handlers run.
+newGameButton.addEventListener('click',()=>askToReplace());
+// Ask before replacing a saved tank, before the Start Game handler runs.
 document.addEventListener('click',event=>{
   const button=event.target.closest('button');
-  const developerSkip = document.getElementById('developer-skip');
-  if(button!==startGameButton&&button!==developerSkip)return;
-  if(storedSaveExists&&!approvedDeveloper){event.preventDefault();event.stopImmediatePropagation();askToReplace(button===developerSkip?'developer':'new');return;}
-  approvedDeveloper=false;saveActive=true;newGameButton.hidden=false;
+  if(button!==startGameButton)return;
+  if(storedSaveExists){event.preventDefault();event.stopImmediatePropagation();askToReplace();return;}
+  saveActive=true;newGameButton.hidden=false;
 },true);
 ['click','input','change','pointerup','pointercancel','keydown'].forEach(type=>document.addEventListener(type,()=>queueMicrotask(saveProgress)));
 window.addEventListener('pagehide',saveProgress);

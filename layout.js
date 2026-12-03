@@ -21,6 +21,7 @@ function makeInfoDialog(title){const d=document.createElement('dialog');d.classN
 const communityDialog=makeInfoDialog('Your community');communityDialog.append(document.getElementById('fish-roster'),document.querySelector('.animal-scale-note'));
 uiButton(checksPanel,'Your animals',()=>{refreshFishRoster();communityDialog.showModal();});
 const saveDialog=makeInfoDialog('Save and game');saveDialog.append(saveBar);
+const creditsLink=document.createElement('a');creditsLink.href='credits.html';creditsLink.textContent='Credits & references';saveDialog.append(creditsLink);
 uiButton(checksPanel,'Save / menu',()=>{if(saveActive)saveProgress();saveDialog.showModal();});
 const observeButton=uiButton(actionBar,'Observe',()=>{const observing=gameSection.classList.toggle('observing');observeButton.textContent=observing?'Show controls':'Observe';observeButton.setAttribute('aria-pressed',String(observing));});observeButton.setAttribute('aria-pressed','false');
 // These duplicate entry points are replaced by the category rail, not removed from the logic.
